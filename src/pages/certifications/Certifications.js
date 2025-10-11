@@ -16,6 +16,19 @@ const slider2 = [
   { color: "#d7d4cf", src: "/images/rbi.png" },
   { color: "#e1dad6", src: "/images/andra.png" },
 ];
+const slider3 = [
+  { color: "#e3e5e7", src: "/images/iit.png" },
+  { color: "#d6d7dc", src: "/images/AN1.jpg" },
+  { color: "#e3e3e3", src: "/images/AN2.jpg" },
+  { color: "#21242b", src: "/images/PAD2.jpg" },
+];
+
+const slider4 = [
+  { color: "#d4e3ec", src: "/images/SID QUIZ.jpg" },
+  { color: "#e5e0e1", src: "/images/SID HACK.jpg" },
+  { color: "#d7d4cf", src: "/images/ASSOC.jpg" },
+  { color: "#e1dad6", src: "/images/pad.jpg" },
+];
 
 const Certifications = () => {
   const container = useRef(null);
@@ -26,6 +39,8 @@ const Certifications = () => {
 
   const x1 = useTransform(scrollYProgress, [0, 1], [0, 150]);
   const x2 = useTransform(scrollYProgress, [0, 1], [0, -150]);
+  const x3 = useTransform(scrollYProgress, [0, 1], [0, 150]);
+  const x4 = useTransform(scrollYProgress, [0, 1], [0, -150]);
   const height = useTransform(scrollYProgress, [0, 0.9], [50, 0]);
 
   // useEffect hook for the mobile scroll animation
@@ -83,9 +98,29 @@ const Certifications = () => {
             ))}
           </motion.div>
 
+          <motion.div style={{ x: x3 }} className="slider desktop-only">
+            {slider3.map((project, index) => (
+              <div key={index} className="project" style={{ backgroundColor: project.color }}>
+                <div className="imageContainer">
+                  <img src={project.src} alt={`certification-${index}`} />
+                </div>
+              </div>
+            ))}
+          </motion.div>
+
+          <motion.div style={{ x: x4 }} className="slider desktop-only">
+            {slider4.map((project, index) => (
+              <div key={index} className="project" style={{ backgroundColor: project.color }}>
+                <div className="imageContainer">
+                  <img src={project.src} alt={`certification-${index}`} />
+                </div>
+              </div>
+            ))}
+          </motion.div>
+
           {/* Mobile-only list */}
           <div className="mobile-only">
-            {[...slider1, ...slider2].map((project, index) => (
+            {[...slider1, ...slider2, ...slider3, ...slider4].map((project, index) => (
               <div key={index} className="project" style={{ backgroundColor: project.color }}>
                 <div className="imageContainer">
                   <img src={project.src} alt={`certification-${index}`} />

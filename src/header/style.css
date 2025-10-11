@@ -195,6 +195,9 @@
 }
 
 @media (min-width: 768px) {
+    .nav_ac{
+        font-size: 1.25rem;
+    }
     .the_menu .menu_item>a {
         font-size: 4.8vw;
     }
